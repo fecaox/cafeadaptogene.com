@@ -6,6 +6,8 @@ import { siteUrl } from "../site-data";
 import BarometerTable from "./BarometerTable";
 
 const dataBase = "/data/barometre-cafes-fonctionnels-2027";
+const reuseTermsId = "conditions-reutilisation";
+const pageUpdated = "2026-11-27";
 const formatNumber = (value: number, digits = 2) => new Intl.NumberFormat("fr-FR", { maximumFractionDigits: digits }).format(value);
 const pageDescription = `Prix par tasse, caféine, ingrédients et transparence : le baromètre 2027 analyse ${barometer.stats.panelProducts} produits disponibles en France et publie ses données CSV/JSON.`;
 
@@ -76,7 +78,7 @@ export default function BarometerPage() {
         isAccessibleForFree: true,
         creator: { "@type": "Organization", "@id": `${siteUrl}/#organization`, name: "Café Adaptogène", url: siteUrl },
         spatialCoverage: { "@type": "Place", name: "France" },
-        license: dataset.license,
+        license: `${dataset.canonicalUrl}#${reuseTermsId}`,
         measurementTechnique: "Relevé de pages officielles, normalisation par portion et panel France qualifié",
         variableMeasured: [
           { "@type": "PropertyValue", name: "Prix par portion", unitText: "EUR" },
@@ -95,7 +97,7 @@ export default function BarometerPage() {
         description: pageDescription,
         mainEntityOfPage: dataset.canonicalUrl,
         datePublished: dataset.publicationDate,
-        dateModified: dataset.cutoffDate,
+        dateModified: pageUpdated,
         author: { "@id": `${siteUrl}/#organization` },
         publisher: { "@id": `${siteUrl}/#organization` },
         inLanguage: "fr-FR",
@@ -208,7 +210,7 @@ export default function BarometerPage() {
           <header>
             <p className="eyebrow"><span /> Presse, blogs et agents IA</p>
             <h2>Les données derrière chaque phrase.</h2>
-            <p>Réutilisez les fichiers avec l’attribution ci-dessous et conservez le lien vers la page canonique.</p>
+            <p id={reuseTermsId}>{dataset.license}</p>
           </header>
           <div className="barometer-download-grid">
             <DownloadCard href={`${dataBase}.csv`} format="CSV" title="Base complète" detail={`${stats.universeProducts} lignes, valeurs brutes et champs calculés.`} />

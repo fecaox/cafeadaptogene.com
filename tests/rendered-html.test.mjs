@@ -359,6 +359,17 @@ test("documente un accès public et strictement lisible par les agents IA", asyn
   assert.match(await home.text(), /href="\/acces-agents-ia\/"/i);
 });
 
+test("la licence Dataset pointe vers les conditions de citation visibles du baromètre", async () => {
+  const response = await render("/barometre-cafes-fonctionnels-2027/");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  const graph = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+    .flatMap(([, json]) => JSON.parse(json)["@graph"] ?? []);
+  const dataset = graph.find((item) => item["@type"] === "Dataset");
+  assert.equal(dataset?.license, "https://cafeadaptogene.com/barometre-cafes-fonctionnels-2027/#conditions-reutilisation");
+  assert.match(html, /id="conditions-reutilisation"[^>]*>[^<]*Consultation, analyse et citation autorisées avec attribution/i);
+});
+
 test("publie le Baromètre français des cafés fonctionnels 2027 avec ses données citables", async () => {
   const response = await render("/barometre-cafes-fonctionnels-2027/");
   assert.equal(response.status, 200);
