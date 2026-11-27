@@ -290,7 +290,10 @@ export const guides: Guide[] = [
           "Une dose de caféine vérifiée, le poids d’une portion et le nombre réel de tasses ont davantage de valeur qu’une promesse générale de focus ou d’énergie stable. Les cartes ci-dessous reprennent les chiffres observés sur les pages et étiquettes officielles au 30 juillet 2026.",
           "Lorsque la marque ne publie pas une valeur, nous l’indiquons. Lorsqu’elle publie deux chiffres incompatibles, nous affichons une fourchette avec un avertissement au lieu de choisir la valeur la plus favorable.",
         ],
-        links: [{ label: "Consulter la méthode complète", slug: "methodologie" }],
+        links: [
+          { label: "Consulter la méthode complète", slug: "methodologie" },
+          { label: "Comparer les prix et la caféine sur 35 produits en France", slug: "barometre-cafes-fonctionnels-2027" },
+        ],
       },
       {
         title: "Notre sélection n’est pas un podium universel",
@@ -993,7 +996,11 @@ export const taxonomyGuides: Guide[] = [
           "Deux produits appelés « mushroom coffee » peuvent produire des tasses très différentes. Une base de café instantané reste généralement plus proche du café ; l’orge, la chicorée, le cacao, les fibres ou le lait de coco changent le goût, la texture et parfois les calories.",
           "La caféine doit être comparée toutes sources confondues et par portion réellement préparée. Le prix doit suivre la même logique : prix du paquet divisé par le nombre de tasses recommandé, hors promotion ponctuelle. Ces deux valeurs sont plus utiles qu’un prix facial ou qu’une promesse de stimulation.",
         ],
-        links: [{ label: "Comparer les produits documentés", slug: "comparatif-cafe-adaptogene" }, { label: "Parcourir l’annuaire des marques", slug: "annuaire-cafes-fonctionnels" }],
+        links: [
+          { label: "Comparer les produits documentés", slug: "comparatif-cafe-adaptogene" },
+          { label: "Parcourir l’annuaire des marques", slug: "annuaire-cafes-fonctionnels" },
+          { label: "Voir les données de prix et de caféine du baromètre 2027", slug: "barometre-cafes-fonctionnels-2027" },
+        ],
       },
       {
         title: "Que valent les promesses de focus ou de vitalité ?",
