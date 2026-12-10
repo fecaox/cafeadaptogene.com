@@ -114,8 +114,11 @@ test("consolide le sujet café aux champignons sur une seule URL", async () => {
   assert.match(page, /Comment comparer les cafés aux champignons en 2026/);
   assert.match(page, /Dose, extrait et partie du champignon/);
   assert.match(page, /Caféine, goût et prix par tasse/);
-  assert.match(page, /Mis à jour le <!-- -->16 octobre 2026/);
-  assert.match(sitemap, /https:\/\/cafeadaptogene\.com\/cafe-champignons-plantes\//);
+  assert.match(page, /Mis à jour le <!-- -->10 décembre 2026/);
+  assert.match(page, /"dateModified":"2026-12-10"/);
+  assert.match(page, /16 des 35 références du panel France/);
+  assert.match(page, /href="\/barometre-cafes-fonctionnels-2027\/"[^>]*>Consulter le panel et les données du baromètre 2027/);
+  assert.match(sitemap, /<loc>https:\/\/cafeadaptogene\.com\/cafe-champignons-plantes\/<\/loc>\s*<lastmod>2026-12-10<\/lastmod>/);
   assert.doesNotMatch(sitemap, /https:\/\/cafeadaptogene\.com\/cafe-champignon\//);
   assert.match(
     htaccess,
@@ -286,10 +289,14 @@ test("oriente les recherches comparatives vers le comparatif dédié", async () 
     comparison,
     /Comparez 6 cafés adaptogènes vendus en France : base réelle, caféine, dosage, goût et prix par tasse\. Choix expliqué selon votre profil\./i,
   );
-  assert.match(comparison, /Mis à jour le <!-- -->6 novembre 2026/i);
+  assert.match(comparison, /Mis à jour le <!-- -->10 décembre 2026/i);
+  assert.match(comparison, /"dateModified":"2026-12-10"/);
+  assert.match(comparison, /1,08 € par portion sur 18 références/);
+  assert.match(comparison, /57 mg par portion sur 30 références/);
+  assert.match(comparison, /href="\/barometre-cafes-fonctionnels-2027\/"[^>]*>Voir les prix, la caféine et la méthode du baromètre 2027/);
   assert.match(
     sitemap,
-    /<loc>https:\/\/cafeadaptogene\.com\/comparatif-cafe-adaptogene\/<\/loc>[\s\S]*?<lastmod>2026-11-06<\/lastmod>/i,
+    /<loc>https:\/\/cafeadaptogene\.com\/comparatif-cafe-adaptogene\/<\/loc>\s*<lastmod>2026-12-10<\/lastmod>/i,
   );
 });
 

@@ -1,5 +1,8 @@
 export const siteUrl = "https://cafeadaptogene.com";
 
+const barometerSlug = "barometre-cafes-fonctionnels-2027";
+const barometerSource = { label: "Baromètre français des cafés fonctionnels 2027 — données et méthode", url: `${siteUrl}/${barometerSlug}/` };
+
 export type Guide = {
   slug: string;
   eyebrow: string;
@@ -290,10 +293,15 @@ export const guides: Guide[] = [
           "Une dose de caféine vérifiée, le poids d’une portion et le nombre réel de tasses ont davantage de valeur qu’une promesse générale de focus ou d’énergie stable. Les cartes ci-dessous reprennent les chiffres observés sur les pages et étiquettes officielles au 30 juillet 2026.",
           "Lorsque la marque ne publie pas une valeur, nous l’indiquons. Lorsqu’elle publie deux chiffres incompatibles, nous affichons une fourchette avec un avertissement au lieu de choisir la valeur la plus favorable.",
         ],
-        links: [
-          { label: "Consulter la méthode complète", slug: "methodologie" },
-          { label: "Comparer les prix et la caféine sur 35 produits en France", slug: "barometre-cafes-fonctionnels-2027" },
+        links: [{ label: "Consulter la méthode complète", slug: "methodologie" }],
+      },
+      {
+        title: "Prix par tasse et caféine : deux repères français",
+        paragraphs: [
+          "Dans le Baromètre français des cafés fonctionnels 2027 (données arrêtées au 6 novembre 2026), le prix médian observé est de 1,08 € par portion sur 18 références aux prix comparables. La caféine médiane publiée est de 57 mg par portion sur 30 références chiffrées. Ces deux chiffres viennent de sous-échantillons distincts, sur un panel de 35 produits qui dépasse les six présentés ici.",
+          "Pour comparer deux offres, divisez le prix du paquet par le nombre de portions recommandées : 24 € pour 20 portions donnent 1,20 € par tasse, hors livraison. Notez le tarif d’abonnement à part. Pour la caféine, comparez les milligrammes par portion et ne traitez jamais une teneur non publiée comme un zéro.",
         ],
+        links: [{ label: "Voir les prix, la caféine et la méthode du baromètre 2027", slug: barometerSlug }],
       },
       {
         title: "Notre sélection n’est pas un podium universel",
@@ -311,6 +319,7 @@ export const guides: Guide[] = [
       { question: "Pourquoi certains dosages sont-ils indiqués à confirmer ?", answer: "Parce que certaines pages officielles se contredisent ou publient des masses qui ne correspondent pas au poids de la portion. Nous refusons de transformer ces données en certitudes." },
       { question: "Les liens commerciaux modifient-ils le classement ?", answer: "Non. Une relation commerciale change uniquement la mention affichée à côté du lien. Elle n’intervient pas dans le questionnaire ni dans les critères éditoriaux." },
     ],
+    sources: [barometerSource],
     productIds: ["torregral", "bonjour", "brainstoorm", "frenchmush", "guerriers", "strate"],
   },
   {
@@ -999,8 +1008,15 @@ export const taxonomyGuides: Guide[] = [
         links: [
           { label: "Comparer les produits documentés", slug: "comparatif-cafe-adaptogene" },
           { label: "Parcourir l’annuaire des marques", slug: "annuaire-cafes-fonctionnels" },
-          { label: "Voir les données de prix et de caféine du baromètre 2027", slug: "barometre-cafes-fonctionnels-2027" },
         ],
+      },
+      {
+        title: "Quelle place occupent les cafés aux champignons ?",
+        paragraphs: [
+          "Dans le Baromètre français des cafés fonctionnels 2027 (données arrêtées au 6 novembre 2026), 16 des 35 références du panel France sont classées dans la famille Champignons, soit 45,7 %. C’est une proportion de références dans le panel, pas une part de marché en ventes. Une même boisson peut relever de plusieurs familles.",
+          "Le tableau du baromètre permet de comparer les références et de remonter aux sources publiées. Pour départager deux mélanges, comparez d’abord la base de la boisson et la caféine, puis la dose d’extrait par espèce quand elle est indiquée. La présence d’un champignon ne renseigne à elle seule ni sur la dose ni sur l’effet du produit.",
+        ],
+        links: [{ label: "Consulter le panel et les données du baromètre 2027", slug: barometerSlug }],
       },
       {
         title: "Que valent les promesses de focus ou de vitalité ?",
@@ -1026,6 +1042,7 @@ export const taxonomyGuides: Guide[] = [
       { question: "Ces produits conviennent-ils à tout le monde ?", answer: "Non nécessairement. Les plantes et extraits peuvent présenter des précautions, notamment avec certains traitements ou situations médicales." },
     ],
     sources: [
+      barometerSource,
       { label: "DGCCRF — étiquetage et précautions des compléments alimentaires", url: "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/etiquetage-presentation-et-publicite-des-complements-alimentaires-les-regles-connaitre" },
       { label: "EFSA — repères de sécurité sur la caféine", url: "https://www.efsa.europa.eu/fr/corporate/pub/efsaexplainscaffeine150527" },
     ],

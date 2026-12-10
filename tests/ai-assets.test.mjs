@@ -30,8 +30,9 @@ test("normalise les accents et la ponctuation pour une recherche française", ()
   assert.equal(normalizeSearchText("  Café protéiné — Énergie !  "), "cafe proteine energie");
 });
 
-test("construit des identifiants stables et des URLs publiques absolues", () => {
-  const assets = buildAiAssets({ guides, products: directoryProducts, datasets: [barometerDataset], siteUrl });
+test("construit des identifiants stables et des URLs publiques absolues", async () => {
+  const { sources: existingSources } = JSON.parse(await readFile(new URL("../public/ai/sources.json", import.meta.url), "utf8"));
+  const assets = buildAiAssets({ guides, products: directoryProducts, datasets: [barometerDataset], siteUrl, existingSources });
 
   assert.equal(assets.content.documents.length, 12);
   assert.equal(assets.catalog.products.length, 143);
@@ -167,12 +168,27 @@ test("publie les cinq ressources machine déterministes", async () => {
     readFile(new URL("index.md", root), "utf8"),
   ]);
 
-  assert.equal(JSON.parse(content).documents.length, 12);
+  assert.equal(JSON.parse(content).documents.length, 13);
   assert.equal(JSON.parse(catalog).products.length, 143);
   assert.ok(JSON.parse(sources).sources.length > 10);
-  assert.equal(JSON.parse(mcpData).documents.length, 155);
+  assert.equal(JSON.parse(mcpData).documents.length, 156);
   assert.ok(JSON.parse(mcpData).documents.some((document) => document.id === "dataset:barometre-cafes-fonctionnels-2027"));
   assert.match(markdown, /https:\/\/cafeadaptogene\.com\/mcp/);
   assert.match(markdown, /https:\/\/cafeadaptogene\.com\/barometre-cafes-fonctionnels-2027\//);
   assert.match(markdown, /https:\/\/cafeadaptogene\.com\/data\/barometre-cafes-fonctionnels-2027\.json/);
+});
+
+test("les deux guides relient leurs chiffres au jeu de données canonique, aussi via MCP", async () => {
+  const { documents, sources } = JSON.parse(await readFile(new URL("../public/ai/mcp-data.json", import.meta.url), "utf8"));
+  const source = sources.find((record) => record.url === "https://cafeadaptogene.com/barometre-cafes-fonctionnels-2027/");
+  assert.equal(source?.id, "source:148");
+
+  const comparison = documents.find(({ id }) => id === "guide:comparatif-cafe-adaptogene");
+  assert.match(comparison?.text ?? "", /1,08 €/);
+  assert.match(comparison?.text ?? "", /57 mg/);
+  assert.ok(comparison.sourceIds.includes(source.id));
+
+  const mushroomGuide = documents.find(({ id }) => id === "guide:cafe-champignons-plantes");
+  assert.match(mushroomGuide?.text ?? "", /16 des 35/);
+  assert.ok(mushroomGuide.sourceIds.includes(source.id));
 });

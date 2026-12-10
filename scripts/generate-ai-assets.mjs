@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { barometer } from "../app/barometer-data.ts";
 import { directoryProducts } from "../app/brand-directory-data.ts";
-import { guides, siteUrl } from "../app/site-data.ts";
+import { guides, siteUrl, taxonomyGuides } from "../app/site-data.ts";
 import { buildAiAssets } from "./lib/ai-assets.mjs";
 
 const outputDirectory = path.resolve(import.meta.dirname, "..", "public", "ai");
@@ -38,7 +38,8 @@ const barometerDataset = {
   ],
 };
 const existingSources = await readSourceRegistry();
-const assets = buildAiAssets({ guides, products: directoryProducts, datasets: [barometerDataset], siteUrl, existingSources });
+const corpusGuides = [...guides, ...taxonomyGuides.filter((guide) => guide.slug === "cafe-champignons-plantes")];
+const assets = buildAiAssets({ guides: corpusGuides, products: directoryProducts, datasets: [barometerDataset], siteUrl, existingSources });
 
 await mkdir(outputDirectory, { recursive: true });
 await Promise.all([

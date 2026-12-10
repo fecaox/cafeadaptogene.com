@@ -1187,10 +1187,28 @@
     },
     {
       "id": "source:148",
-      "label": "Page canonique du jeu de données",
+      "label": "Baromètre français des cafés fonctionnels 2027 — données et méthode · Page canonique du jeu de données",
       "url": "https://cafeadaptogene.com/barometre-cafes-fonctionnels-2027/",
       "documentIds": [
-        "dataset:barometre-cafes-fonctionnels-2027"
+        "dataset:barometre-cafes-fonctionnels-2027",
+        "guide:cafe-champignons-plantes",
+        "guide:comparatif-cafe-adaptogene"
+      ]
+    },
+    {
+      "id": "source:149",
+      "label": "DGCCRF — étiquetage et précautions des compléments alimentaires",
+      "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/etiquetage-presentation-et-publicite-des-complements-alimentaires-les-regles-connaitre",
+      "documentIds": [
+        "guide:cafe-champignons-plantes"
+      ]
+    },
+    {
+      "id": "source:150",
+      "label": "EFSA — repères de sécurité sur la caféine",
+      "url": "https://www.efsa.europa.eu/fr/corporate/pub/efsaexplainscaffeine150527",
+      "documentIds": [
+        "guide:cafe-champignons-plantes"
       ]
     }
   ]
