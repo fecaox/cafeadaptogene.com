@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { directoryProducts, directoryStats, directoryUpdatedAt, marketUpdateStats } from "../brand-directory-data";
+import { directoryProducts, directoryStats } from "../brand-directory-data";
 import { SiteFooter, SiteHeader } from "../components/site-chrome";
 import { siteUrl } from "../site-data";
 import DirectoryExplorer from "./DirectoryExplorer";
@@ -18,6 +18,8 @@ export const metadata: Metadata = {
 };
 
 export default function BrandDirectoryPage() {
+  const latestVerificationDate = directoryProducts.reduce((latest, product) => product.lastVerified > latest ? product.lastVerified : latest, "");
+  const updatedAt = new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(latestVerificationDate));
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -26,7 +28,7 @@ export default function BrandDirectoryPage() {
         name: "Annuaire des cafés fonctionnels et adaptogènes",
         description: metadata.description,
         url: `${siteUrl}/annuaire-cafes-fonctionnels/`,
-        dateModified: marketUpdateStats.latestChangeDate,
+        dateModified: latestVerificationDate,
         inLanguage: "fr-FR",
       },
       {
@@ -77,7 +79,7 @@ export default function BrandDirectoryPage() {
               <p><b>B</b><span>Source exploitable, mais information importante incomplète ou statut à reconfirmer.</span></p>
               <p><b>C</b><span>Source primaire absente, page retirée ou produit actuel incertain.</span></p>
             </div>
-            <p className="directory-updated">Base mise à jour le {directoryUpdatedAt}. Les prix sont des observations datées et peuvent évoluer.</p>
+            <p className="directory-updated">Base mise à jour le {updatedAt}. Les prix sont des observations datées et peuvent évoluer.</p>
             <p className="directory-image-rights">Les visuels servent uniquement à identifier les références. Ils proviennent des marques ou des pages produit citées et restent la propriété de leurs ayants droit.</p>
             <Link className="text-link" href="/barometre-cafes-fonctionnels-2027/">Lire le Baromètre français 2027 ↗</Link>
             <Link className="text-link" href="/nouveautes-cafes-fonctionnels/">Voir les derniers ajouts et changements ↗</Link>

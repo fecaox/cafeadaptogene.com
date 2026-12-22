@@ -1,16 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
-import { parseCsv } from "./lib/functional-coffee-data.mjs";
-import { buildDirectoryProducts, buildMarketUpdateStats } from "./lib/public-brand-data.mjs";
+import { validateFunctionalCoffeeRows } from "./lib/functional-coffee-data.mjs";
+import { buildDirectoryProducts, buildMarketUpdateStats, readDirectoryImages, readDirectoryRows } from "./lib/public-brand-data.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const SOURCE = path.join(ROOT, "data", "marques-cafe-fonctionnel.csv");
 const TARGET = path.join(ROOT, "app", "brand-directory-data.ts");
-const IMAGE_MANIFEST = path.join(ROOT, "data", "brand-image-manifest.json");
 
-const rows = parseCsv(fs.readFileSync(SOURCE, "utf8"));
-const imageManifest = fs.existsSync(IMAGE_MANIFEST) ? JSON.parse(fs.readFileSync(IMAGE_MANIFEST, "utf8")) : {};
-const products = buildDirectoryProducts(rows, imageManifest);
+const rows = readDirectoryRows();
+const errors = validateFunctionalCoffeeRows(rows);
+if (errors.length) throw new Error(errors.join("\n"));
+
+const products = buildDirectoryProducts(rows, readDirectoryImages());
 const marketUpdateStats = buildMarketUpdateStats(products);
 
 const stats = {
@@ -79,7 +79,7 @@ const typeShape = `{
   imageStatus: string;
 }`;
 
-const output = `// Généré depuis data/marques-cafe-fonctionnel.csv par scripts/generate-public-brand-data.mjs.\n// Ne pas modifier ce fichier à la main.\n\nexport type DirectoryProduct = ${typeShape};\n\nexport const directoryProducts: DirectoryProduct[] = ${JSON.stringify(products, null, 2)};\n\nexport const directoryStats = ${JSON.stringify(stats, null, 2)} as const;\n\nexport const marketUpdateStats = ${JSON.stringify(marketUpdateStats, null, 2)} as const;\n\nexport const directoryUpdatedAt = "29 septembre 2026";\n`;
+const output = `// Généré depuis les CSV de l’annuaire par scripts/generate-public-brand-data.mjs.\n// Ne pas modifier ce fichier à la main.\n\nexport type DirectoryProduct = ${typeShape};\n\nexport const directoryProducts: DirectoryProduct[] = ${JSON.stringify(products, null, 2)};\n\nexport const directoryStats = ${JSON.stringify(stats, null, 2)} as const;\n\nexport const marketUpdateStats = ${JSON.stringify(marketUpdateStats, null, 2)} as const;\n\nexport const directoryUpdatedAt = "29 septembre 2026";\n`;
 
 fs.writeFileSync(TARGET, output, "utf8");
 console.log(`Generated ${TARGET} with ${products.length} references.`);

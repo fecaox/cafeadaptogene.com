@@ -35,12 +35,12 @@ test("construit des identifiants stables et des URLs publiques absolues", async 
   const assets = buildAiAssets({ guides, products: directoryProducts, datasets: [barometerDataset], siteUrl, existingSources });
 
   assert.equal(assets.content.documents.length, 12);
-  assert.equal(assets.catalog.products.length, 143);
+  assert.equal(assets.catalog.products.length, 144);
   assert.equal(assets.content.documents[0].id, "guide:torregral");
   assert.equal(assets.content.documents[0].url, "https://cafeadaptogene.com/torregral/");
   assert.equal(assets.catalog.products[0].id, "product:torregral-torregral");
   assert.equal(assets.catalog.products[0].url, "https://cafeadaptogene.com/annuaire-cafes-fonctionnels/");
-  assert.equal(assets.mcpData.documents.length, 155);
+  assert.equal(assets.mcpData.documents.length, 156);
   const dataset = assets.content.documents.find((document) => document.id === "dataset:barometre-cafes-fonctionnels-2027");
   assert.ok(dataset);
   assert.equal(dataset.type, "dataset");
@@ -169,9 +169,9 @@ test("publie les cinq ressources machine déterministes", async () => {
   ]);
 
   assert.equal(JSON.parse(content).documents.length, 13);
-  assert.equal(JSON.parse(catalog).products.length, 143);
+  assert.equal(JSON.parse(catalog).products.length, 144);
   assert.ok(JSON.parse(sources).sources.length > 10);
-  assert.equal(JSON.parse(mcpData).documents.length, 156);
+  assert.equal(JSON.parse(mcpData).documents.length, 157);
   assert.ok(JSON.parse(mcpData).documents.some((document) => document.id === "dataset:barometre-cafes-fonctionnels-2027"));
   assert.match(markdown, /https:\/\/cafeadaptogene\.com\/mcp/);
   assert.match(markdown, /https:\/\/cafeadaptogene\.com\/barometre-cafes-fonctionnels-2027\//);

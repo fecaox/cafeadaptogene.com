@@ -24,7 +24,7 @@ test("publie /mcp sans créer de dossier physique concurrent", async () => {
   assert.match(rootRules, /RewriteRule \^mcp\/\?\$ mcp\.php \[L\]/);
   assert.match(mcpRules, /RewriteRule \^ - \[F,L\]/);
   const documents = JSON.parse(data).documents;
-  assert.equal(documents.length, 156);
+  assert.equal(documents.length, 157);
   assert.ok(documents.some((document) => document.id === "dataset:barometre-cafes-fonctionnels-2027"));
   await access(new URL("out/mcp.php", root));
   await access(new URL("out/mcp-runtime/src/KnowledgeBase.php", root));

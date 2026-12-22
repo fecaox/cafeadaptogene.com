@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
+import { readDirectoryImages } from "../scripts/lib/public-brand-data.mjs";
+
 async function render(pathname = "/") {
   const slug = pathname.replace(/^\/+|\/+$/g, "");
   const pageUrl = new URL(slug ? `../out/${slug}/index.html` : "../out/index.html", import.meta.url);
@@ -33,7 +35,7 @@ test("server-renders the Café Adaptogène homepage", async () => {
   assert.match(html, /Torrégral/i);
   assert.match(html, /Cafés enrichis/i);
   assert.match(html, /Trouver mon café/i);
-  assert.match(html, /143[\s\S]*références/i);
+  assert.match(html, /144[\s\S]*références/i);
   assert.match(html, /application\/ld\+json/i);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|react-loading-skeleton/i);
 });
@@ -218,19 +220,23 @@ test("server-renders the verified brand directory", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /L’annuaire des cafés fonctionnels/i);
-  assert.match(html, /143[\s\S]*références documentées/i);
-  assert.match(html, /132[\s\S]*marques recensées/i);
+  assert.match(html, /144[\s\S]*références documentées/i);
+  assert.match(html, /133[\s\S]*marques recensées/i);
   assert.match(html, /Four Sigmatic/i);
-  assert.match(html, /140[\s\S]*visuels de packaging vérifiés/i);
+  assert.match(html, /141[\s\S]*visuels de packaging vérifiés/i);
   assert.match(html, /Packaging Four Sigmatic/i);
+  const reformed = html.match(/<article[^>]*id="reformed-black-coffee-with-collagen"[^>]*>[\s\S]*?<\/article>/)?.[0];
+  assert.ok(reformed);
+  assert.match(reformed, /Packaging Reformed Black Coffee with Collagen/);
+  assert.match(reformed, /href="https:\/\/www\.feelreformed\.com\/products\/collagen-black-coffee\?variant=54769703649657&amp;selling_plan=710627459449"/);
   assert.match(html, /Visuel officiel non retrouvé/i);
   assert.match(html, /Source du visuel/i);
   assert.match(html, /level-a/i);
   assert.match(html, /CollectionPage/i);
 
   const root = new URL("../", import.meta.url);
-  const manifest = JSON.parse(await readFile(new URL("data/brand-image-manifest.json", root), "utf8"));
-  assert.equal(Object.keys(manifest).length, 143);
+  const manifest = readDirectoryImages();
+  assert.equal(Object.keys(manifest).length, 144);
   assert.equal(Object.values(manifest).filter((entry) => !entry.imagePath).length, 3);
   await Promise.all(Object.values(manifest).filter((entry) => entry.imagePath).map((entry) => access(new URL(`public${entry.imagePath}`, root))));
 });

@@ -1,4 +1,16 @@
-import { productId } from "./functional-coffee-data.mjs";
+import { readFileSync } from "node:fs";
+import { parseCsv, productId } from "./functional-coffee-data.mjs";
+
+export function readDirectoryRows() {
+  // The original inventory also supplies the frozen 2027 barometer edition.
+  const sources = ["marques-cafe-fonctionnel.csv", "marques-cafe-fonctionnel-ajouts.csv"];
+  return sources.flatMap((source) => parseCsv(readFileSync(new URL(`../../data/${source}`, import.meta.url), "utf8")));
+}
+
+export function readDirectoryImages() {
+  const manifests = ["brand-image-manifest.json", "brand-image-manifest-ajouts.json"];
+  return Object.assign({}, ...manifests.map((manifest) => JSON.parse(readFileSync(new URL(`../../data/${manifest}`, import.meta.url), "utf8"))));
+}
 
 export function macroLabel(value = "") {
   if (value.startsWith("1")) return "Univers du café";
